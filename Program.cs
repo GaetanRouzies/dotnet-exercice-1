@@ -14,7 +14,7 @@ builder.Services.AddScoped<TvShowQueries>();
 
 var app = builder.Build();
 
-// La base est recréée à chaque lancement, avec les mêmes données de départ.
+// The database is recreated on every start with the same seed data.
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<StreamingContext>();
