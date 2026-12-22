@@ -5,7 +5,7 @@ using StreamingApi.Models;
 
 namespace StreamingApi.Services;
 
-/// <summary>Lecture et écriture des films avec EF Core.</summary>
+/// <summary>Reads and writes movies with EF Core.</summary>
 public class MovieService(StreamingContext context)
 {
     public Task<List<MovieListItem>> GetAllAsync() =>

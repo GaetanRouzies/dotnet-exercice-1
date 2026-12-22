@@ -4,7 +4,7 @@ using StreamingApi.Dtos;
 
 namespace StreamingApi.Services;
 
-/// <summary>Requêtes SQL sur les films avec Dapper.</summary>
+/// <summary>SQL queries on movies with Dapper.</summary>
 public class MovieQueries(IConfiguration configuration)
 {
     private SqliteConnection CreateConnection() => new(configuration.GetConnectionString("Default"));
