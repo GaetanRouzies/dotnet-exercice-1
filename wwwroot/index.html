@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StreamingApi</title>
 <style>
@@ -15,15 +15,15 @@ pre{background:#f3f5f8;padding:12px;border-radius:6px;overflow:auto;max-height:6
 <h1>StreamingApi</h1>
 <section id="routes"></section>
 <section>
-<label>Adresse<input id="url"></label><label>Corps JSON<textarea id="body" rows="7"></textarea></label>
-<button id="send">Envoyer</button><p id="status">Choisis une route.</p><pre id="out"></pre>
+<label>URL<input id="url"></label><label>JSON body<textarea id="body" rows="7"></textarea></label>
+<button id="send">Send</button><p id="status">Pick a route.</p><pre id="out"></pre>
 </section></main>
 <script>
 const $ = id => document.getElementById(id); let method = 'GET';
 const routes = (base, patch) => [
-  ['GET', base], ['GET', base + '/1'], ['GET', base + '/999'], ['GET', base + '/search?text=o'], ['GET', base + "/search?text=L'"], ['GET', base + '/ranking'],
-  ['POST', base, { title: 'Nouveau titre', releaseYear: 2025, ...patch[1], genreIds: [1, 2] }], ['PATCH', base + '/1/' + patch[0], patch[1]], ['DELETE', base + '/2']];
-const groups = { 'Séries (stagiaire)': routes('/api/tv-shows', ['seasons', { seasons: 6 }]), 'Films (senior)': routes('/api/movies', ['duration', { durationMinutes: 120 }]) };
+  ['GET', base], ['GET', base + '/1'], ['GET', base + '/999'], ['GET', base + '/search?text=o'], ['GET', base + "/search?text='s"], ['GET', base + '/ranking'],
+  ['POST', base, { title: 'New title', releaseYear: 2025, ...patch[1], genreIds: [1, 2] }], ['PATCH', base + '/1/' + patch[0], patch[1]], ['DELETE', base + '/2']];
+const groups = { 'TV shows (intern)': routes('/api/tv-shows', ['seasons', { seasons: 6 }]), 'Movies (senior)': routes('/api/movies', ['duration', { durationMinutes: 120 }]) };
 for (const [title, list] of Object.entries(groups)) {
   $('routes').append(Object.assign(document.createElement('h2'), { textContent: title }));
   for (const [m, url, body] of list) {
@@ -33,13 +33,13 @@ for (const [title, list] of Object.entries(groups)) {
   }
 }
 async function send() {
-  $('send').textContent = 'Envoyer (' + method + ')'; $('status').textContent = '…';
+  $('send').textContent = 'Send (' + method + ')'; $('status').textContent = '…';
   try {
     const body = method === 'GET' || method === 'DELETE' ? undefined : $('body').value;
     const r = await fetch($('url').value, { method, headers: body ? { 'Content-Type': 'application/json' } : {}, body }), t = await r.text();
     $('status').textContent = method + ' : ' + r.status + ' ' + r.statusText;
-    try { $('out').textContent = JSON.stringify(JSON.parse(t), null, 2); } catch { $('out').textContent = t || '(réponse vide)'; }
-  } catch (e) { $('status').textContent = 'L’API ne répond pas. Est-elle lancée ?'; $('out').textContent = String(e); }
+    try { $('out').textContent = JSON.stringify(JSON.parse(t), null, 2); } catch { $('out').textContent = t || '(empty response)'; }
+  } catch (e) { $('status').textContent = 'The API is not responding. Is it running?'; $('out').textContent = String(e); }
 }
 $('send').onclick = send;
 </script></body></html>
